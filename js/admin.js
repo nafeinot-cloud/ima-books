@@ -4,11 +4,11 @@
   const CAT = window.CATALOG; const A = Api.admin;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const itemById = Object.fromEntries(CAT.items.map((i) => [i.id, i]));
+  const itemById = Object.fromEntries(CAT.items.concat(CAT.archived || []).map((i) => [i.id, i]));
   const shelfOf = {}; CAT.shelves.forEach((s) => s.items.forEach((id) => { shelfOf[id] = s; }));
   const STATE = { claims: [], tab: 'people', q: '' };
   const STATE_TEXT = { reserved: 'ממתין לתיאום', arranged: 'איסוף נקבע', collected: 'נמסר' };
-  const slotLabel = (id) => ((((window.SITE_CONFIG || {}).PICKUP_SLOTS || []).find((s) => s.id === id)) || {}).label || 'לא נבחר';
+  const slotLabel = (id) => (((window.SITE_CONFIG || {}).SLOT_LABELS || {})[id]) || ((((window.SITE_CONFIG || {}).PICKUP_SLOTS || []).find((s) => s.id === id)) || {}).label || 'לא נבחר';
   let tt;
   function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800); }
   const fmt = (iso) => { try { return new Date(iso).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return ''; } };
@@ -24,38 +24,53 @@
     return Array.from(map.values()).sort((a, b) => (a.last < b.last ? 1 : -1));
   }
 
+  // ארכיון = אדם שכל הפריטים שלו כבר נמסרו
+  const isArchived = (p) => p.items.length > 0 && p.items.every((c) => c.state === 'collected');
+
   function render() {
     const reserved = STATE.claims.filter((c) => c.state === 'reserved').length;
     const arranged = STATE.claims.filter((c) => c.state === 'arranged').length;
     const collected = STATE.claims.filter((c) => c.state === 'collected').length;
     $('#c-people').textContent = people().length; $('#c-reserved').textContent = reserved;
-    $('#c-arranged').textContent = arranged; $('#c-collected').textContent = collected; $('#c-free').textContent = CAT.items.length - STATE.claims.length;
-    $('#people').hidden = STATE.tab !== 'people'; $('#free').hidden = STATE.tab !== 'free';
-    $('#tab-people').setAttribute('aria-pressed', STATE.tab === 'people'); $('#tab-free').setAttribute('aria-pressed', STATE.tab === 'free');
+    $('#c-arranged').textContent = arranged; $('#c-collected').textContent = collected; $('#c-free').textContent = CAT.items.filter((i) => !STATE.claims.some((c) => c.item_id === i.id)).length;
+    const arch = people().filter(isArchived).length;
+    $('#c-archive').textContent = arch; $('#tab-archive-n').textContent = arch;
+    $('#people').hidden = STATE.tab !== 'people'; $('#archive').hidden = STATE.tab !== 'archive'; $('#free').hidden = STATE.tab !== 'free';
+    $('#tab-people').setAttribute('aria-pressed', STATE.tab === 'people'); $('#tab-archive').setAttribute('aria-pressed', STATE.tab === 'archive'); $('#tab-free').setAttribute('aria-pressed', STATE.tab === 'free');
     renderPeople(); renderFree();
   }
 
-  function renderPeople() {
-    const q = STATE.q.trim().toLowerCase(); const qd = Api.digits(q);
-    const list = people().filter((p) => !q || p.name.toLowerCase().includes(q) || (qd && (Api.digits(p.phone).includes(qd) || Api.normPhone(p.phone).includes(Api.normPhone(qd)))));
-    $('#people').innerHTML = list.length ? list.map((p) => `
-      <section class="panel person" data-key="${esc(p.key)}">
+  function personHtml(p, archived) {
+    const open = archived ? p.items : p.items.filter((c) => c.state !== 'collected');
+    const done = archived ? [] : p.items.filter((c) => c.state === 'collected');
+    const row = (c) => { const i = itemById[c.item_id] || { title: c.item_id }; const sh = shelfOf[c.item_id];
+      return `<div class="pitem"><span><b>${esc(i.title)}</b>${sh ? `<span class="hint"> · ${esc(sh.name)}</span>` : ''} <span class="badge ${c.state}">${STATE_TEXT[c.state] || c.state}</span></span>
+        <span class="btns"><button class="btn small" data-img="${esc(c.item_id)}">תמונה</button>${c.state !== 'collected' ? `<button class="btn small" data-act="collected" data-id="${esc(c.item_id)}">נמסר</button>` : `<button class="btn small" data-act="reserved" data-id="${esc(c.item_id)}">החזר לממתין</button>`}
+        <button class="btn small danger" data-act="release" data-id="${esc(c.item_id)}">שחרור</button></span></div>`; };
+    return `
+      <section class="panel person${archived ? ' archived' : ''}" data-key="${esc(p.key)}">
         <h3>${esc(p.name)}</h3>
         <div class="contact"><a href="tel:${esc((/^\s*\+/.test(p.phone) ? '+' : '') + Api.digits(p.phone))}" dir="ltr">${esc(p.phone)}</a>${/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(p.email || '') ? `<a href="mailto:${esc(p.email)}" dir="ltr">${esc(p.email)}</a>` : (p.email ? `<span dir="ltr">${esc(p.email)}</span>` : '')}<span>${esc(fmt(p.last))}</span></div>
         <p class="hint"><b>מועד איסוף שנבחר:</b> ${esc(Array.from(new Set(p.items.map((c) => slotLabel(c.pickup_slot)))).join(', '))}</p>
         ${p.notes.size ? `<p class="hint">הערה: ${Array.from(p.notes).map(esc).join(' | ')}</p>` : ''}
-        ${p.items.map((c) => { const i = itemById[c.item_id] || { title: c.item_id }; const sh = shelfOf[c.item_id];
-          return `<div class="pitem"><span><b>${esc(i.title)}</b>${sh ? `<span class="hint"> · ${esc(sh.name)}</span>` : ''} <span class="badge ${c.state}">${STATE_TEXT[c.state] || c.state}</span></span>
-            <span class="btns"><button class="btn small" data-img="${esc(c.item_id)}">תמונה</button>${c.state !== 'collected' ? `<button class="btn small" data-act="collected" data-id="${esc(c.item_id)}">נמסר</button>` : `<button class="btn small" data-act="reserved" data-id="${esc(c.item_id)}">החזר לממתין</button>`}
-            <button class="btn small danger" data-act="release" data-id="${esc(c.item_id)}">שחרור</button></span></div>`; }).join('')}
-        <div class="no-print person-actions">
+        ${open.map(row).join('')}
+        ${done.length ? `<details class="done-box"><summary>נמסרו (${done.length}) – בארכיון</summary>${done.map(row).join('')}</details>` : ''}
+        ${archived ? '' : `<div class="no-print person-actions">
           <label class="hint" for="pn-${esc(p.key)}"><b>הודעה למבקש</b> (מופיעה לו ב"הבקשות שלי"):</label>
           <input id="pn-${esc(p.key)}" class="select pickup-input" maxlength="200" placeholder="למשל: איסוף ביום שלישי ב-18:00, רחוב ..." value="${esc(p.pickup)}">
           <div class="actions">
             <button class="btn small" data-act="arrange" data-key="${esc(p.key)}">איסוף נקבע + שמירת הודעה</button>
             <button class="btn small" data-act="all-collected" data-key="${esc(p.key)}">סמן הכול כנמסר</button>
-          </div></div>
-      </section>`).join('') : '<p class="empty">אין בקשות להצגה.</p>';
+          </div></div>`}
+      </section>`;
+  }
+
+  function renderPeople() {
+    const q = STATE.q.trim().toLowerCase(); const qd = Api.digits(q);
+    const list = people().filter((p) => !q || p.name.toLowerCase().includes(q) || (qd && (Api.digits(p.phone).includes(qd) || Api.normPhone(p.phone).includes(Api.normPhone(qd)))));
+    const act = list.filter((p) => !isArchived(p)); const arc = list.filter(isArchived);
+    $('#people').innerHTML = act.length ? act.map((p) => personHtml(p, false)).join('') : '<p class="empty">אין בקשות פעילות להצגה.</p>';
+    $('#archive').innerHTML = arc.length ? '<p class="hint">כאן נמצאים מי שכל הספרים שלהם כבר נמסרו. אפשר להחזיר פריט ל"ממתין" אם סומן בטעות.</p>' + arc.map((p) => personHtml(p, true)).join('') : '<p class="empty">הארכיון ריק.</p>';
   }
 
   function renderFree() {
@@ -115,8 +130,9 @@
     const sh = shelfOf[itemId]; const it = itemById[itemId];
     if (!sh) return;
     $('#img-title').textContent = (it ? it.title : itemId) + ' · ' + sh.name;
-    $('#img-pic').src = sh.image; $('#img-pic').alt = 'תמונת המדף: ' + sh.name;
-    $('#img-open').href = sh.image;
+    const pic = (it && it.photos && it.photos[0]) ? it.photos[0].src : sh.image;
+    $('#img-pic').src = pic; $('#img-pic').alt = 'תמונת המדף: ' + sh.name;
+    $('#img-open').href = pic;
     $('#img-others').innerHTML = sh.items.map((id) => '<li' + (id === itemId ? ' class="here"' : '') + '>' + esc(itemById[id] ? itemById[id].title : id) + '</li>').join('');
     $('#img-dialog').showModal();
   }
@@ -126,7 +142,7 @@
     const b = e.target.closest('[data-act]'); if (b) act(b);
   });
   $('#refresh').onclick = load; $('#export').onclick = csv;
-  $('#tab-people').onclick = () => { STATE.tab = 'people'; render(); }; $('#tab-free').onclick = () => { STATE.tab = 'free'; render(); };
+  $('#tab-people').onclick = () => { STATE.tab = 'people'; render(); }; $('#tab-archive').onclick = () => { STATE.tab = 'archive'; render(); }; $('#tab-free').onclick = () => { STATE.tab = 'free'; render(); };
   $('#a-search').oninput = (e) => { STATE.q = e.target.value; renderPeople(); };
   $('#logout').onclick = () => { A.logout(); location.reload(); };
   $('#demo-reset').onclick = () => { if (confirm('למחוק את כל נתוני ההדגמה?')) { A.demoReset(); load(); } };

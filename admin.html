@@ -25,6 +25,8 @@
     .person-actions { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
     .pickup-input { width: 100%; margin: 6px 0; }
     .img-others { margin: 4px 0 0; padding-inline-start: 18px; font-size: .92rem; } .img-others .here { font-weight: 700; color: var(--brand); }
+    .done-box { border-top: 1px solid var(--line); padding-top: 6px; color: var(--muted); } .done-box summary { cursor: pointer; font-size: .92rem; }
+    .person.archived { opacity: .85; }
     .free-list { columns: 2 280px; padding-inline-start: 18px; }
     @media print { .admin-head .row, .tabs, .no-print { display: none !important; } }
   </style>
@@ -60,6 +62,7 @@
       <div class="card"><b id="c-reserved">0</b>ממתינים לתיאום</div>
       <div class="card"><b id="c-arranged">0</b>איסוף נקבע</div>
       <div class="card"><b id="c-collected">0</b>פריטים נמסרו</div>
+      <div class="card"><b id="c-archive">0</b>אנשים בארכיון</div>
       <div class="card"><b id="c-free">0</b>פריטים פנויים</div>
     </div>
 
@@ -75,11 +78,13 @@
 
     <div class="tabs no-print" role="group" aria-label="תצוגה">
       <button class="chip" type="button" id="tab-people" aria-pressed="true">לפי אנשים</button>
+      <button class="chip" type="button" id="tab-archive" aria-pressed="false">ארכיון – נמסרו (<span id="tab-archive-n">0</span>)</button>
       <button class="chip" type="button" id="tab-free" aria-pressed="false">ספרים פנויים</button>
       <input id="a-search" type="search" class="select" placeholder="חיפוש שם / טלפון" style="min-width:200px" aria-label="חיפוש">
     </div>
 
     <div id="people"></div>
+    <div id="archive" hidden></div>
     <div id="free" hidden></div>
   </div>
 

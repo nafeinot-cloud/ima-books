@@ -378,3 +378,10 @@ footer { color: var(--muted); }
   .lead { line-height: 1.75; font-size: .98rem; }
   .how { margin-top: 4px; }
 }
+
+/* תמונות מקרוב ותמונות מדף נוספות */
+.photo-btn { border: 1px solid var(--line); background: var(--surface); color: var(--brand); border-radius: 99px; padding: 3px 10px; font: inherit; font-size: .82rem; cursor: pointer; margin-inline-start: 6px; }
+.photo-btn:hover { background: var(--bg); }
+.shelf-extra { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+.shelf-extra button { border: 1px solid var(--line); padding: 0; background: #1d1712; border-radius: 8px; overflow: hidden; width: 110px; height: 80px; cursor: pointer; }
+.shelf-extra img { width: 100%; height: 100%; object-fit: cover; display: block; }

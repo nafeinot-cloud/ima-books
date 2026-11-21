@@ -11,6 +11,14 @@
   const shelfOfItem = {};
   CAT.shelves.forEach((s) => s.items.forEach((id) => { shelfOfItem[id] = s; }));
 
+  // גלריה אחת לכל התמונות: תמונת מדף, תמונות מדף נוספות, ותמונות מקרוב של ספרים (לפי סדר המדפים)
+  const GAL = []; const galOfShelf = {}; const galOfItem = {};
+  CAT.groups.forEach((g) => CAT.shelves.filter((s) => s.group === g).forEach((s) => {
+    galOfShelf[s.id] = GAL.length; GAL.push({ src: s.image, w: s.w, h: s.h, title: s.group + ' · ' + s.name, shelfId: s.id });
+    (s.extra || []).forEach((x) => GAL.push({ src: x.src, w: x.w, h: x.h, title: s.group + ' · ' + s.name + ' (עוד תמונה)', shelfId: s.id }));
+    s.items.forEach((id) => { const it = itemById[id]; if (it && it.photos) { galOfItem[id] = GAL.length; it.photos.forEach((p) => GAL.push({ src: p.src, w: p.w, h: p.h, title: it.title + ' · מקרוב', shelfId: s.id })); } });
+  }));
+
   const S = {
     states: {},          // itemId -> { state, rid }
     loaded: false,       // האם התקבל לפחות רענון תקין אחד
@@ -51,7 +59,7 @@
     return `<li class="item" data-id="${i.id}"><label>
       <input type="checkbox" data-id="${i.id}" aria-label="בחירת ${esc(i.title)}">
       <span class="txt"><span class="title">${esc(i.title)}</span>${i.author ? `<span class="sub"> · ${esc(i.author)}</span>` : ''}
-        ${i.desc ? `<span class="desc">${esc(i.desc)}</span>` : ''}<span class="meta"><span class="badge free" data-status>פנוי</span>${badges(i)}<span class="sub">${esc(i.category)}</span>${flat ? ` <button type="button" class="shelf-link" data-shelf="${shelf.id}">${esc(shelf.name)} ←</button>` : ''}</span></span>
+        ${i.desc ? `<span class="desc">${esc(i.desc)}</span>` : ''}<span class="meta"><span class="badge free" data-status>פנוי</span>${badges(i)}<span class="sub">${esc(i.category)}</span>${galOfItem[i.id] != null ? ` <button type="button" class="photo-btn" data-gal="${galOfItem[i.id]}">📷 תמונה מקרוב</button>` : ''}${flat ? ` <button type="button" class="shelf-link" data-shelf="${shelf.id}">${esc(shelf.name)} ←</button>` : ''}</span></span>
     </label></li>`;
   }
   function buildShelves() {
@@ -63,11 +71,12 @@
         html += `<article class="shelf" id="shelf-${s.id}" data-shelf="${s.id}">
           <div class="shelf-head"><h3>${esc(s.name)}</h3><span class="shelf-count" data-count></span></div>
           <div class="shelf-body">
-            <button type="button" class="shelf-img" data-zoom="${s.id}" aria-label="הגדלת תמונת המדף: ${esc(s.name)}">
+            <button type="button" class="shelf-img" data-gal="${galOfShelf[s.id]}" aria-label="הגדלת תמונת המדף: ${esc(s.name)}">
               <img src="${s.image}" width="${s.w}" height="${s.h}" loading="lazy" alt=""><span class="zoom" aria-hidden="true">הגדלה</span>
             </button>
           </div>
-          <p class="shelf-note">הספרים שבתמונה זו (${s.items.length}):</p>
+          ${(s.extra || []).length ? `<div class="shelf-extra">${s.extra.map((x, k) => `<button type="button" data-gal="${galOfShelf[s.id] + 1 + k}" aria-label="עוד תמונה של המדף"><img src="${x.src}" width="${x.w}" height="${x.h}" loading="lazy" alt=""></button>`).join('')}</div>` : ''}
+          <p class="shelf-note">הספרים שנשארו כאן (${s.items.length}):</p>
           <ul class="items">${s.items.map((id) => itemRow(itemById[id], false)).join('')}</ul>
           </article>`;
       });
@@ -201,7 +210,8 @@
     } else w.hidden = true;
   }
   const SLOTS = (window.SITE_CONFIG || {}).PICKUP_SLOTS || [];
-  const slotLabel = (id) => (SLOTS.find((s) => s.id === id) || {}).label || '';
+  const SLOT_LABELS = (window.SITE_CONFIG || {}).SLOT_LABELS || {};
+  const slotLabel = (id) => SLOT_LABELS[id] || (SLOTS.find((s) => s.id === id) || {}).label || '';
   function buildSlots() {
     $('#slot-options').innerHTML = SLOTS.map((s, i) => `<label class="slot-opt"><input type="radio" name="slot" value="${esc(s.id)}" ${i === 0 && SLOTS.length === 1 ? 'checked' : ''}> ${esc(s.label)}</label>`).join('');
     $('#pickup-dates').textContent = SLOTS.map((s) => s.label).join(' או ');
@@ -374,16 +384,19 @@
     const k = ns / LB.s;
     LB.x = cx - (cx - LB.x) * k; LB.y = cy - (cy - LB.y) * k; LB.s = ns; lbApply();
   }
-  function openLightbox(shelfId) {
-    LB.idx = Math.max(0, CAT.shelves.findIndex((s) => s.id === shelfId));
-    const s = CAT.shelves[LB.idx];
-    $('#lb-title').textContent = s.group + ' · ' + s.name;
-    const im = img(); im.alt = 'תמונת מדף: ' + s.name;
-    im.onload = lbFit; im.src = s.image;
+  function showGal(idx) {
+    LB.idx = (idx + GAL.length) % GAL.length;
+    const g = GAL[LB.idx];
+    $('#lb-title').textContent = g.title;
+    const im = img(); im.alt = g.title;
+    im.onload = lbFit; im.src = g.src;
+  }
+  function openLightbox(idx) {
+    showGal(idx);
     openDialog($('#lightbox'));
     requestAnimationFrame(lbFit);
   }
-  function lbStep(d) { const open = $('#lightbox').open; const s = CAT.shelves[(LB.idx + d + CAT.shelves.length) % CAT.shelves.length]; if (open) { LB.idx = CAT.shelves.indexOf(s); $('#lb-title').textContent = s.group + ' · ' + s.name; const im = img(); im.alt = 'תמונת מדף: ' + s.name; im.onload = lbFit; im.src = s.image; } }
+  function lbStep(d) { if ($('#lightbox').open) showGal(LB.idx + d); }
   function initLightbox() {
     const st = stage();
     st.addEventListener('wheel', (e) => { e.preventDefault(); const r = st.getBoundingClientRect(); lbZoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
@@ -407,7 +420,7 @@
     $('#lb-zoom-out').onclick = () => lbZoomAt(1 / 1.3, st.clientWidth / 2, st.clientHeight / 2);
     $('#lb-fit').onclick = lbFit;
     $('#lb-prev').onclick = () => lbStep(-1); $('#lb-next').onclick = () => lbStep(1);
-    $('#lb-goto').onclick = () => { const id = CAT.shelves[LB.idx].id; closeDialog($('#lightbox')); setTimeout(() => goToShelf(id), 60); };
+    $('#lb-goto').onclick = () => { const id = GAL[LB.idx].shelfId; closeDialog($('#lightbox')); setTimeout(() => goToShelf(id), 60); };
     $('#lightbox').addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') lbStep(1); else if (e.key === 'ArrowRight') lbStep(-1);
       else if (e.key === '+' || e.key === '=') $('#lb-zoom-in').click(); else if (e.key === '-') $('#lb-zoom-out').click();
@@ -426,8 +439,8 @@
       else { inp.select(); try { document.execCommand('copy'); done(); } catch (err) { toast('סמנו והעתיקו את הקישור'); } }
     });
     document.addEventListener('click', (e) => {
-      const z = e.target.closest('[data-zoom]'); if (z) { openLightbox(z.dataset.zoom); return; }
-      const sl = e.target.closest('[data-shelf].shelf-link'); if (sl) { e.preventDefault(); openLightbox(sl.dataset.shelf); return; }
+      const z = e.target.closest('[data-gal]'); if (z) { e.preventDefault(); openLightbox(parseInt(z.dataset.gal, 10)); return; }
+      const sl = e.target.closest('[data-shelf].shelf-link'); if (sl) { e.preventDefault(); openLightbox(galOfShelf[sl.dataset.shelf]); return; }
       const rm = e.target.closest('[data-rm]'); if (rm) { toggleSelect(rm.dataset.rm, false); renderChosen(); if (!S.selected.size) closeDialog($('#request-dialog')); return; }
       const cn = e.target.closest('[data-cancel]');
       if (cn) {
