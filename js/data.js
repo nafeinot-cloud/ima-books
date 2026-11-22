@@ -200,24 +200,6 @@ window.CATALOG = {
    "desc": ""
   },
   {
-   "id": "n035",
-   "title": "משנה ברורה המנוקד",
-   "author": "חפץ חיים",
-   "kind": "set",
-   "volumes": 5,
-   "category": "הלכה",
-   "desc": ""
-  },
-  {
-   "id": "n036",
-   "title": "ששה סדרי משנה – כיס (שחור)",
-   "author": "",
-   "kind": "set",
-   "volumes": 5,
-   "category": "משנה",
-   "desc": ""
-  },
-  {
    "id": "n040",
    "title": "חידושי הרמב״ן השלם (מכון הרב הרשלר)",
    "author": "רמב״ן",
@@ -248,24 +230,6 @@ window.CATALOG = {
    "id": "n048",
    "title": "בנתיב היסורים",
    "author": "ש. בן דוד",
-   "kind": "single",
-   "volumes": null,
-   "category": "ילדים",
-   "desc": ""
-  },
-  {
-   "id": "n049",
-   "title": "סיפורי אליהו הנביא",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "ילדים",
-   "desc": ""
-  },
-  {
-   "id": "n051",
-   "title": "סיפורים על גדולי ישראל",
-   "author": "אמירה אופק",
    "kind": "single",
    "volumes": null,
    "category": "ילדים",
@@ -818,16 +782,16 @@ window.CATALOG = {
   },
   {
    "id": "n128",
-   "title": "ספר נוסף במדף (שם לא קריא) – קרטון 1 – ספרי ילדים",
+   "title": "המסתורין שבלשון הקודש",
    "author": "",
    "kind": "single",
    "volumes": null,
-   "category": "ילדים",
-   "desc": "כרך כחול דק בקצה הקרטון."
+   "category": "לשון",
+   "desc": ""
   },
   {
    "id": "n129",
-   "title": "ספרים נוספים במדף (שמות לא קריאים) – קרטון 2 – ספרי ילדים",
+   "title": "ספרים נוספים במדף (שמות לא קריאים) – קרטון 1 – ספרי ילדים",
    "author": "",
    "kind": "collection",
    "volumes": 2,
@@ -986,12 +950,12 @@ window.CATALOG = {
   },
   {
    "id": "n152",
-   "title": "ספר נוסף במדף (שם לא קריא) – משנה תורה לרמב״ם",
+   "title": "ספר תהילים מהודר",
    "author": "",
    "kind": "single",
    "volumes": null,
    "category": "אחר",
-   "desc": "ספר גדול בקופסה בקצה, כיתוב לא קריא."
+   "desc": ""
   },
   {
    "id": "n153",
@@ -1813,6 +1777,130 @@ window.CATALOG = {
    "volumes": null,
    "category": "תנ\"ך",
    "desc": ""
+  },
+  {
+   "id": "n214",
+   "title": "שישה מספורי המעשיות של רבי נחמן מברסלב – מבוא ופירושים",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "חסידות / מוסר",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/u/c03.jpg",
+     "w": 1000,
+     "h": 750
+    }
+   ]
+  },
+  {
+   "id": "n215",
+   "title": "דרכים לאמונה",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": ""
+  },
+  {
+   "id": "n216",
+   "title": "צא ולמד – הגדה של פסח לאור פרקי יציאת מצרים",
+   "author": "הרב דוד סילבר",
+   "kind": "single",
+   "volumes": null,
+   "category": "הגדה",
+   "desc": ""
+  },
+  {
+   "id": "n217",
+   "title": "סיפורים נוראים",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "חסידות / מוסר",
+   "desc": ""
+  },
+  {
+   "id": "n218",
+   "title": "פניני הלכה",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "הלכה",
+   "desc": ""
+  },
+  {
+   "id": "n219",
+   "title": "אבות לדור (כרך א)",
+   "author": "הרב ישראל מאיר לאו",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": ""
+  },
+  {
+   "id": "n220",
+   "title": "ספר החידה והחידוד",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "ילדים",
+   "desc": ""
+  },
+  {
+   "id": "n221",
+   "title": "אל תשלח ידך אל הנער",
+   "author": "הרב ישראל מאיר לאו",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": ""
+  },
+  {
+   "id": "n222",
+   "title": "הגיונות אל עמי – בראשית",
+   "author": "הרב משה אביגדור עמיאל",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": ""
+  },
+  {
+   "id": "n223",
+   "title": "מן הסערה",
+   "author": "הרב יוסף דוב הלוי סולובייצ׳יק",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": ""
+  },
+  {
+   "id": "n224",
+   "title": "הגיוני הלכה – בעניני שבת ומועדים",
+   "author": "הרב יצחק מירסקי",
+   "kind": "single",
+   "volumes": null,
+   "category": "הלכה",
+   "desc": ""
+  },
+  {
+   "id": "n225",
+   "title": "מכתב מאליהו – כרך א",
+   "author": "הרב דסלר",
+   "kind": "single",
+   "volumes": null,
+   "category": "מוסר",
+   "desc": ""
+  },
+  {
+   "id": "n226",
+   "title": "משנה תורה לרמב״ם – מהדורת קורן שפע (5 כרכים)",
+   "author": "",
+   "kind": "set",
+   "volumes": 5,
+   "category": "הלכה",
+   "desc": ""
   }
  ],
  "shelves": [
@@ -1889,19 +1977,6 @@ window.CATALOG = {
    ],
    "w": 1800,
    "h": 1350,
-   "extra": []
-  },
-  {
-   "id": "A8",
-   "group": "כוננית הסלון",
-   "name": "משנה ברורה ומשניות כיס",
-   "image": "shelves/A8.jpg",
-   "items": [
-    "n035",
-    "n036"
-   ],
-   "w": 1400,
-   "h": 634,
    "extra": []
   },
   {
@@ -2057,7 +2132,20 @@ window.CATALOG = {
     "n081",
     "n082",
     "n083",
-    "n142"
+    "n142",
+    "n214",
+    "n215",
+    "n216",
+    "n217",
+    "n218",
+    "n219",
+    "n220",
+    "n221",
+    "n222",
+    "n223",
+    "n224",
+    "n225",
+    "n226"
    ],
    "w": 1800,
    "h": 1350,
@@ -2324,26 +2412,13 @@ window.CATALOG = {
     "n046",
     "n047",
     "n127",
-    "n128"
-   ],
-   "w": 1800,
-   "h": 1350,
-   "extra": []
-  },
-  {
-   "id": "K2",
-   "group": "קרטונים",
-   "name": "קרטון 2 – ספרי ילדים",
-   "image": "shelves/K2.jpg",
-   "items": [
+    "n128",
     "n048",
-    "n049",
-    "n051",
     "n054",
     "n129"
    ],
-   "w": 1400,
-   "h": 911,
+   "w": 1800,
+   "h": 1350,
    "extra": []
   }
  ],
@@ -2508,6 +2583,18 @@ window.CATALOG = {
   {
    "id": "n169",
    "title": "מצור ולב"
+  },
+  {
+   "id": "n036",
+   "title": "ששה סדרי משנה – כיס (שחור)"
+  },
+  {
+   "id": "n049",
+   "title": "סיפורי אליהו הנביא"
+  },
+  {
+   "id": "n051",
+   "title": "סיפורים על גדולי ישראל"
   }
  ]
 };
