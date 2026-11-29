@@ -14,7 +14,7 @@
   // גלריה אחת לכל התמונות: תמונת מדף, תמונות מדף נוספות, ותמונות מקרוב של ספרים (לפי סדר המדפים)
   const GAL = []; const galOfShelf = {}; const galOfItem = {};
   CAT.groups.forEach((g) => CAT.shelves.filter((s) => s.group === g).forEach((s) => {
-    galOfShelf[s.id] = GAL.length; GAL.push({ src: s.image, w: s.w, h: s.h, title: s.group + ' · ' + s.name, shelfId: s.id });
+    if (s.image) { galOfShelf[s.id] = GAL.length; GAL.push({ src: s.image, w: s.w, h: s.h, title: s.group + ' · ' + s.name, shelfId: s.id }); }
     (s.extra || []).forEach((x) => GAL.push({ src: x.src, w: x.w, h: x.h, title: s.group + ' · ' + s.name + ' (עוד תמונה)', shelfId: s.id }));
     s.items.forEach((id) => { const it = itemById[id]; if (it && it.photos) { galOfItem[id] = GAL.length; it.photos.forEach((p) => GAL.push({ src: p.src, w: p.w, h: p.h, title: it.title + ' · מקרוב', shelfId: s.id })); } });
   }));
@@ -70,13 +70,13 @@
       shelves.forEach((s) => {
         html += `<article class="shelf" id="shelf-${s.id}" data-shelf="${s.id}">
           <div class="shelf-head"><h3>${esc(s.name)}</h3><span class="shelf-count" data-count></span></div>
-          <div class="shelf-body">
+          ${s.image ? `<div class="shelf-body">
             <button type="button" class="shelf-img" data-gal="${galOfShelf[s.id]}" aria-label="הגדלת תמונת המדף: ${esc(s.name)}">
               <img src="${s.image}" width="${s.w}" height="${s.h}" loading="lazy" alt=""><span class="zoom" aria-hidden="true">הגדלה</span>
             </button>
-          </div>
+          </div>` : ''}
           ${(s.extra || []).length ? `<div class="shelf-extra">${s.extra.map((x, k) => `<button type="button" data-gal="${galOfShelf[s.id] + 1 + k}" aria-label="עוד תמונה של המדף"><img src="${x.src}" width="${x.w}" height="${x.h}" loading="lazy" alt=""></button>`).join('')}</div>` : ''}
-          <p class="shelf-note">הספרים שנשארו כאן (${s.items.length}):</p>
+          <p class="shelf-note">${s.image ? 'הספרים שנשארו כאן' : 'הספרים ברשימה זו'} (${s.items.length}):</p>
           <ul class="items">${s.items.map((id) => itemRow(itemById[id], false)).join('')}</ul>
           </article>`;
       });
@@ -440,7 +440,7 @@
     });
     document.addEventListener('click', (e) => {
       const z = e.target.closest('[data-gal]'); if (z) { e.preventDefault(); openLightbox(parseInt(z.dataset.gal, 10)); return; }
-      const sl = e.target.closest('[data-shelf].shelf-link'); if (sl) { e.preventDefault(); openLightbox(galOfShelf[sl.dataset.shelf]); return; }
+      const sl = e.target.closest('[data-shelf].shelf-link'); if (sl) { e.preventDefault(); if (galOfShelf[sl.dataset.shelf] != null) openLightbox(galOfShelf[sl.dataset.shelf]); return; }
       const rm = e.target.closest('[data-rm]'); if (rm) { toggleSelect(rm.dataset.rm, false); renderChosen(); if (!S.selected.size) closeDialog($('#request-dialog')); return; }
       const cn = e.target.closest('[data-cancel]');
       if (cn) {

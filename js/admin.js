@@ -131,8 +131,8 @@
     if (!sh) return;
     $('#img-title').textContent = (it ? it.title : itemId) + ' · ' + sh.name;
     const pic = (it && it.photos && it.photos[0]) ? it.photos[0].src : sh.image;
-    $('#img-pic').src = pic; $('#img-pic').alt = 'תמונת המדף: ' + sh.name;
-    $('#img-open').href = pic;
+    $('#img-pic').src = pic || ''; $('#img-pic').alt = 'תמונת המדף: ' + sh.name;
+    $('#img-open').href = pic || '#';
     $('#img-others').innerHTML = sh.items.map((id) => '<li' + (id === itemId ? ' class="here"' : '') + '>' + esc(itemById[id] ? itemById[id].title : id) + '</li>').join('');
     $('#img-dialog').showModal();
   }
