@@ -385,3 +385,8 @@ footer { color: var(--muted); }
 .shelf-extra { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
 .shelf-extra button { border: 1px solid var(--line); padding: 0; background: #1d1712; border-radius: 8px; overflow: hidden; width: 110px; height: 80px; cursor: pointer; }
 .shelf-extra img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* תמונות הספר (כריכה, עמוד שער) בתוך שורת הספר */
+.item-photos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.item-photo { border: 1px solid var(--line); padding: 0; background: #1d1712; border-radius: 8px; overflow: hidden; cursor: pointer; line-height: 0; }
+.item-photo img { height: 96px; width: auto; max-width: 160px; object-fit: contain; display: block; }

@@ -54,12 +54,17 @@
     else if (i.kind === 'collection') h += `<span class="badge set">אוסף${i.volumes ? ' · כ-' + i.volumes : ''}</span>`;
     return h;
   }
+  /* כל תמונות הספר (כריכה, עמוד שער ועוד) כתמונות ממוזערות. לחיצה פותחת את התמונה שנלחצה */
+  function itemPhotos(i) {
+    if (galOfItem[i.id] == null || !i.photos || !i.photos.length) return '';
+    return `<span class="item-photos">${i.photos.map((p, k) => `<button type="button" class="item-photo" data-gal="${galOfItem[i.id] + k}" aria-label="הגדלת תמונה ${k + 1} מתוך ${i.photos.length}: ${esc(i.title)}"><img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt=""></button>`).join('')}</span>`;
+  }
   function itemRow(i, flat) {
     const shelf = shelfOfItem[i.id];
     return `<li class="item" data-id="${i.id}"><label>
       <input type="checkbox" data-id="${i.id}" aria-label="בחירת ${esc(i.title)}">
       <span class="txt"><span class="title">${esc(i.title)}</span>${i.author ? `<span class="sub"> · ${esc(i.author)}</span>` : ''}
-        ${i.desc ? `<span class="desc">${esc(i.desc)}</span>` : ''}<span class="meta"><span class="badge free" data-status>פנוי</span>${badges(i)}<span class="sub">${esc(i.category)}</span>${galOfItem[i.id] != null ? ` <button type="button" class="photo-btn" data-gal="${galOfItem[i.id]}">📷 תמונה מקרוב</button>` : ''}${flat ? ` <button type="button" class="shelf-link" data-shelf="${shelf.id}">${esc(shelf.name)} ←</button>` : ''}</span></span>
+        ${i.desc ? `<span class="desc">${esc(i.desc)}</span>` : ''}<span class="meta"><span class="badge free" data-status>פנוי</span>${badges(i)}<span class="sub">${esc(i.category)}</span>${flat ? ` <button type="button" class="shelf-link" data-shelf="${shelf.id}">${esc(shelf.name)} ←</button>` : ''}</span>${itemPhotos(i)}</span>
     </label></li>`;
   }
   function buildShelves() {
@@ -389,12 +394,20 @@
     const g = GAL[LB.idx];
     $('#lb-title').textContent = g.title;
     const im = img(); im.alt = g.title;
-    im.onload = lbFit; im.src = g.src;
+    const token = (LB.tok = (LB.tok || 0) + 1);
+    // מסתירים את התמונה הקודמת עד שהחדשה נטענה, כדי שלא תוצג תמונה ישנה
+    im.style.visibility = 'hidden'; im.onload = null; im.removeAttribute('src');
+    const ready = () => {
+      if (token !== LB.tok) return;
+      if (!stage().clientWidth) { requestAnimationFrame(ready); return; } // החלון עוד לא נפתח
+      lbFit(); im.style.visibility = 'visible';
+    };
+    im.onload = ready; im.src = g.src;
+    if (im.complete && im.naturalWidth) ready();
   }
   function openLightbox(idx) {
-    showGal(idx);
     openDialog($('#lightbox'));
-    requestAnimationFrame(lbFit);
+    showGal(idx);
   }
   function lbStep(d) { if ($('#lightbox').open) showGal(LB.idx + d); }
   function initLightbox() {

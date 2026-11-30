@@ -2,325 +2,18 @@
 window.CATALOG = {
  "items": [
   {
-   "id": "m001",
-   "title": "אוצר פירושים על התורה",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "פרשנות",
-   "desc": "חלק ראשון – בראשית, הוצאת דברי חכמים, ירושלים תשי״ח",
-   "photos": [
-    {
-     "src": "shelves/v/m001.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m002.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m002",
-   "title": "אוצר פירושים על התורה – מזרחי",
-   "author": "",
-   "kind": "set",
-   "volumes": 2,
-   "category": "פרשנות",
-   "desc": "שני כרכים: בראשית–שמות, ויקרא–דברים",
-   "photos": [
-    {
-     "src": "shelves/v/m003.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
    "id": "m003",
-   "title": "תלמוד בבלי – כרכים בודדים ממהדורות שונות",
-   "author": "",
-   "kind": "collection",
+   "title": "תלמוד בבלי – מהדורת הרב שטיינזלץ",
+   "author": "הרב עדין אבן-ישראל שטיינזלץ",
+   "kind": "set",
    "volumes": null,
    "category": "תלמוד",
-   "desc": "כ-17 כרכים, ראו תמונת המדף",
+   "desc": "כ-17 כרכים – ראו תמונת המדף",
    "photos": [
     {
      "src": "shelves/v/m004.jpg",
      "w": 1300,
      "h": 975
-    }
-   ]
-  },
-  {
-   "id": "m004",
-   "title": "פרקי אהבה בין איש לאשתו",
-   "author": "שלמה אבנר",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m005.jpg",
-     "w": 1300,
-     "h": 975
-    }
-   ]
-  },
-  {
-   "id": "m005",
-   "title": "האדם והבריאה – פרקי מחשבת",
-   "author": "הרב מאיר בליינסקי",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m006.jpg",
-     "w": 1300,
-     "h": 975
-    }
-   ]
-  },
-  {
-   "id": "m006",
-   "title": "בהר ה' יראה – מאמרים ודרשות לראש השנה",
-   "author": "אהרן פרידמן",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m007.jpg",
-     "w": 1300,
-     "h": 975
-    }
-   ]
-  },
-  {
-   "id": "m007",
-   "title": "צפונות בתורה",
-   "author": "הרב שמואל (שם משפחה לא ברור)",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m008.jpg",
-     "w": 1300,
-     "h": 975
-    }
-   ]
-  },
-  {
-   "id": "m008",
-   "title": "מידה טובה – פרשת השבוע לאור י״ג מידות הדרש (בראשית–שמות)",
-   "author": "גבריאל חזות, מיכאל אברהם",
-   "kind": "single",
-   "volumes": null,
-   "category": "פרשנות",
-   "desc": "כרך א",
-   "photos": [
-    {
-     "src": "shelves/v/m009.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m009",
-   "title": "סידור בית יעקב – חלק ראשון",
-   "author": "יעקב עמדין",
-   "kind": "single",
-   "volumes": null,
-   "category": "תפילה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m010.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m011.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m010",
-   "title": "חומש אור שרגא – בראשית",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "תנ\"ך",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m012.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m011",
-   "title": "בעל שם טוב על נ״ך ואגדות הש״ס",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "חסידות / מוסר",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m013.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m012",
-   "title": "ספר המאמרים התש״ב",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "חסידות / מוסר",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m014.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m013",
-   "title": "אוצר דינים ומנהגים",
-   "author": "י.ד. אייזנשטיין",
-   "kind": "single",
-   "volumes": null,
-   "category": "הלכה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m015.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m016.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m014",
-   "title": "ספורי חסידים",
-   "author": "הרב שלמה יוסף זוין",
-   "kind": "single",
-   "volumes": null,
-   "category": "חסידות / מוסר",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m017.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m018.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m015",
-   "title": "מאוצרנו הישן",
-   "author": "ב. יאושזון",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m019.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m036.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m016",
-   "title": "אישים ושיטות",
-   "author": "הרב שלמה יוסף זוין",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m020.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m021.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m017",
-   "title": "ילקוט ספורים – אוצר כל אגדות ישראל (חלק ראשון: בראשית)",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "מדרש",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m022.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m023.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m018",
-   "title": "כל סיפורי בעל שם טוב",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "חסידות / מוסר",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m165.jpg",
-     "w": 731,
-     "h": 1300
     }
    ]
   },
@@ -341,6 +34,40 @@ window.CATALOG = {
    ]
   },
   {
+   "id": "m122",
+   "title": "מקראות גדולות – מהדורת ורשא (נביאים וכתובים)",
+   "author": "",
+   "kind": "set",
+   "volumes": 3,
+   "category": "תנ\"ך",
+   "desc": "שלושה כרכים כחולים; בתמונה עמוד השער",
+   "photos": [
+    {
+     "src": "shelves/v/m051.jpg",
+     "w": 1300,
+     "h": 975
+    }
+   ]
+  },
+  {
+   "id": "m123",
+   "title": "חידושי הרשב״א השלם המפואר",
+   "author": "",
+   "kind": "set",
+   "volumes": 4,
+   "category": "תלמוד",
+   "desc": "ארבעה כרכים – ראו תמונת המדף"
+  },
+  {
+   "id": "m124",
+   "title": "עיטורי תורה",
+   "author": "א.י. גרינברג",
+   "kind": "set",
+   "volumes": null,
+   "category": "פרשנות",
+   "desc": "כמה כרכים בכריכות שונות – ראו תמונת המדף"
+  },
+  {
    "id": "m020",
    "title": "מדרש רבה",
    "author": "",
@@ -348,6 +75,24 @@ window.CATALOG = {
    "volumes": 2,
    "category": "מדרש",
    "desc": "שני כרכים בכריכה כחולה – ראו תמונת המדף"
+  },
+  {
+   "id": "m022",
+   "title": "רבנו בחיי על התורה",
+   "author": "",
+   "kind": "set",
+   "volumes": 2,
+   "category": "פרשנות",
+   "desc": "שני כרכים – ראו תמונת המדף"
+  },
+  {
+   "id": "m125",
+   "title": "חידושי הרמב״ן",
+   "author": "",
+   "kind": "set",
+   "volumes": 2,
+   "category": "תלמוד",
+   "desc": "שני כרכים בכריכה אפורה – ראו תמונת המדף"
   },
   {
    "id": "m021",
@@ -366,191 +111,121 @@ window.CATALOG = {
    ]
   },
   {
-   "id": "m022",
-   "title": "רבנו בחיי על התורה",
-   "author": "",
-   "kind": "set",
-   "volumes": 2,
-   "category": "פרשנות",
-   "desc": "שני כרכים – ראו תמונת המדף"
-  },
-  {
-   "id": "m023",
-   "title": "אני מאמין",
+   "id": "m127",
+   "title": "שולחן ערוך הבהיר – אורח חיים",
    "author": "",
    "kind": "single",
    "volumes": null,
-   "category": "מחשבה",
-   "desc": "מוסד הרב קוק",
-   "photos": [
-    {
-     "src": "shelves/v/m028.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m029.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m030.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
+   "category": "הלכה",
+   "desc": ""
   },
   {
-   "id": "m024",
-   "title": "שאלות לעיון בנביאים ראשונים",
-   "author": "הרב יששכר יעקבסון",
-   "kind": "single",
-   "volumes": null,
-   "category": "תנ\"ך",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m031.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m025",
-   "title": "סנה בוער בקוצק – נתיב חייו של רבי מנדל",
-   "author": "מאיר אורין",
-   "kind": "single",
-   "volumes": null,
-   "category": "חסידות / מוסר",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m032.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m033.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m026",
-   "title": "דורנו מול שאלות הנצח וכתבים אחרים",
-   "author": "ד״ר אהרן ברט",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m034.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m027",
-   "title": "ליום חגגו",
-   "author": "הרב בן ציון פירר",
-   "kind": "single",
-   "volumes": null,
-   "category": "מחשבה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m035.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m028",
-   "title": "חזון המקרא – סוגיות בתנ״ך על פי עיונים בהפטרות השנה",
-   "author": "הרב יששכר יעקבסון",
-   "kind": "single",
-   "volumes": null,
-   "category": "תנ\"ך",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m037.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m029",
-   "title": "נתיב בינה – פירושים ועיונים בסידור",
-   "author": "הרב יששכר יעקבסון",
-   "kind": "set",
-   "volumes": 2,
-   "category": "תפילה",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m038.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m039.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m030",
-   "title": "ספר התודעה (א–ב)",
+   "id": "m128",
+   "title": "טור ושולחן ערוך – אורח חיים",
    "author": "",
    "kind": "single",
    "volumes": null,
-   "category": "אחר",
-   "desc": "השם נקרא מהגב של הספר, לא בטוח",
-   "photos": [
-    {
-     "src": "shelves/v/m040.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
+   "category": "הלכה",
+   "desc": ""
   },
   {
-   "id": "m031",
-   "title": "סדר הקורות בחומש",
-   "author": "אליעזר שולמן",
+   "id": "m129",
+   "title": "ארבעה טורים השלם – אורח חיים",
+   "author": "",
    "kind": "single",
    "volumes": null,
-   "category": "תנ\"ך",
-   "desc": "",
-   "photos": [
-    {
-     "src": "shelves/v/m042.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m043.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
+   "category": "הלכה",
+   "desc": ""
   },
   {
-   "id": "m032",
-   "title": "תלמוד בבלי, טור ושלחן ערוך – כרכים בודדים",
+   "id": "m130",
+   "title": "תלמוד בבלי – מסכת סנהדרין (הלכה ברורה)",
    "author": "",
-   "kind": "collection",
+   "kind": "single",
    "volumes": null,
    "category": "תלמוד",
-   "desc": "מסכתות שונות, טור ושלחן ערוך אורח חיים – ראו תמונת המדף"
+   "desc": ""
+  },
+  {
+   "id": "m131",
+   "title": "תלמוד בבלי – מסכת קידושין (הלכה ברורה)",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m132",
+   "title": "תלמוד בבלי – מסכת פסחים",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m133",
+   "title": "תלמוד בבלי – מסכת כתובות",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m134",
+   "title": "תלמוד בבלי – מסכת שבת",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m135",
+   "title": "תלמוד בבלי – מסכת עירובין",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m136",
+   "title": "תלמוד בבלי – מסכת תענית",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m137",
+   "title": "תלמוד בבלי – מסכת סוטה",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m138",
+   "title": "תלמוד בבלי – מסכת גיטין",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
+  },
+  {
+   "id": "m139",
+   "title": "תלמוד בבלי – מסכת מגילה",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": ""
   },
   {
    "id": "m033",
@@ -588,10 +263,10 @@ window.CATALOG = {
    "id": "m035",
    "title": "אנציקלופדיה לחכמי התלמוד והגאונים",
    "author": "",
-   "kind": "single",
-   "volumes": null,
+   "kind": "set",
+   "volumes": 2,
    "category": "אנציקלופדיה",
-   "desc": "",
+   "desc": "שני כרכים בקופסה",
    "photos": [
     {
      "src": "shelves/v/m047.jpg",
@@ -602,87 +277,102 @@ window.CATALOG = {
      "src": "shelves/v/m048.jpg",
      "w": 975,
      "h": 1300
-    }
-   ]
-  },
-  {
-   "id": "m036",
-   "title": "נביאים אחרונים (הוצאת שוקן)",
-   "author": "",
-   "kind": "set",
-   "volumes": 2,
-   "category": "תנ\"ך",
-   "desc": "שני כרכים: ישעיה, ירמיה, יחזקאל, תרי עשר",
-   "photos": [
+    },
     {
      "src": "shelves/v/m049.jpg",
      "w": 975,
      "h": 1300
-    },
-    {
-     "src": "shelves/v/m051.jpg",
-     "w": 1300,
-     "h": 975
     }
    ]
   },
   {
-   "id": "m037",
-   "title": "מקראות גדולות – כתובים",
+   "id": "m010",
+   "title": "חומש אור שרגא – בראשית",
    "author": "",
-   "kind": "set",
-   "volumes": 3,
+   "kind": "single",
+   "volumes": null,
    "category": "תנ\"ך",
-   "desc": "שלושה כרכים",
+   "desc": "",
    "photos": [
     {
-     "src": "shelves/v/m052.jpg",
+     "src": "shelves/v/m012.jpg",
      "w": 975,
      "h": 1300
     }
    ]
   },
   {
-   "id": "m038",
-   "title": "חק לישראל",
+   "id": "m009",
+   "title": "סידור בית יעקב – חלק ראשון",
+   "author": "יעקב עמדין",
+   "kind": "single",
+   "volumes": null,
+   "category": "תפילה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m010.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m011.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m008",
+   "title": "מידה טובה – פרשת השבוע לאור י״ג מידות הדרש (בראשית–שמות)",
+   "author": "גבריאל חזות, מיכאל אברהם",
+   "kind": "single",
+   "volumes": null,
+   "category": "פרשנות",
+   "desc": "כרך א",
+   "photos": [
+    {
+     "src": "shelves/v/m009.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m056",
+   "title": "ששה סדרי משנה",
+   "author": "",
+   "kind": "set",
+   "volumes": 13,
+   "category": "משנה",
+   "desc": "13 כרכים בכריכה חומה – ראו תמונת המדף"
+  },
+  {
+   "id": "m057",
+   "title": "משנה ברורה",
    "author": "",
    "kind": "set",
    "volumes": 5,
-   "category": "תנ\"ך",
-   "desc": "חמישה כרכים",
-   "photos": [
-    {
-     "src": "shelves/v/m053.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m054.jpg",
-     "w": 1300,
-     "h": 975
-    }
-   ]
+   "category": "הלכה",
+   "desc": "5 כרכים"
   },
   {
-   "id": "m039",
-   "title": "עיונים בספר בראשית / שמות / ויקרא",
-   "author": "נחמה ליבוביץ",
-   "kind": "set",
-   "volumes": 3,
-   "category": "פרשנות",
-   "desc": "שלושה כרכים",
-   "photos": [
-    {
-     "src": "shelves/v/m055.jpg",
-     "w": 975,
-     "h": 1300
-    },
-    {
-     "src": "shelves/v/m135.jpg",
-     "w": 975,
-     "h": 1300
-    }
-   ]
+   "id": "m058",
+   "title": "משניות מבוארות – קהתי (תפזורת)",
+   "author": "הרב פנחס קהתי",
+   "kind": "collection",
+   "volumes": null,
+   "category": "משנה",
+   "desc": "כרכים בודדים (תפזורת) – ראו תמונת המדף"
+  },
+  {
+   "id": "m059",
+   "title": "תלמוד בבלי – מסכתות (כריכה אדומה)",
+   "author": "",
+   "kind": "collection",
+   "volumes": null,
+   "category": "תלמוד",
+   "desc": "כ-25 כרכים"
   },
   {
    "id": "m040",
@@ -702,12 +392,12 @@ window.CATALOG = {
   },
   {
    "id": "m041",
-   "title": "משנה סדורה – משניות (נשים, נזיקין, קדשים, טהרות)",
+   "title": "משנה סדורה – נשים-נזיקין, קדשים-טהרות",
    "author": "",
    "kind": "set",
-   "volumes": null,
+   "volumes": 2,
    "category": "משנה",
-   "desc": "",
+   "desc": "שני כרכים",
    "photos": [
     {
      "src": "shelves/v/m057.jpg",
@@ -765,12 +455,12 @@ window.CATALOG = {
   },
   {
    "id": "m044",
-   "title": "ספר בכריכה כחולה עם עיטור זהב",
+   "title": "השיר והשבח לחי עולמים",
    "author": "",
    "kind": "single",
    "volumes": null,
-   "category": "אחר",
-   "desc": "שם לא קריא",
+   "category": "תפילה",
+   "desc": "",
    "photos": [
     {
      "src": "shelves/v/m063.jpg",
@@ -959,42 +649,6 @@ window.CATALOG = {
      "h": 1300
     }
    ]
-  },
-  {
-   "id": "m056",
-   "title": "ששה סדרי משנה",
-   "author": "",
-   "kind": "set",
-   "volumes": 13,
-   "category": "משנה",
-   "desc": "13 כרכים בכריכה חומה – ראו תמונת המדף"
-  },
-  {
-   "id": "m057",
-   "title": "משנה ברורה",
-   "author": "",
-   "kind": "set",
-   "volumes": 5,
-   "category": "הלכה",
-   "desc": "5 כרכים"
-  },
-  {
-   "id": "m058",
-   "title": "סדרת חוברות דקות (צבעוניות)",
-   "author": "",
-   "kind": "collection",
-   "volumes": null,
-   "category": "אחר",
-   "desc": "שמות לא קריאים בתמונה"
-  },
-  {
-   "id": "m059",
-   "title": "תלמוד בבלי – מסכתות (כריכה אדומה)",
-   "author": "",
-   "kind": "collection",
-   "volumes": null,
-   "category": "תלמוד",
-   "desc": "כ-25 כרכים"
   },
   {
    "id": "m060",
@@ -1290,18 +944,7 @@ window.CATALOG = {
      "src": "shelves/v/m104.jpg",
      "w": 1300,
      "h": 975
-    }
-   ]
-  },
-  {
-   "id": "m077",
-   "title": "ספר בכריכה כחולה",
-   "author": "",
-   "kind": "single",
-   "volumes": null,
-   "category": "אחר",
-   "desc": "שם לא קריא",
-   "photos": [
+    },
     {
      "src": "shelves/v/m105.jpg",
      "w": 975,
@@ -1498,7 +1141,7 @@ window.CATALOG = {
   {
    "id": "m089",
    "title": "שעשועי תורה",
-   "author": "",
+   "author": "הרב ניימן",
    "kind": "single",
    "volumes": null,
    "category": "מחשבה",
@@ -1514,7 +1157,7 @@ window.CATALOG = {
   {
    "id": "m090",
    "title": "לשעה ולדורות",
-   "author": "",
+   "author": "הרב איסר פרנקל",
    "kind": "single",
    "volumes": null,
    "category": "מחשבה",
@@ -1659,6 +1302,43 @@ window.CATALOG = {
    "desc": "כ-10 הגדות שונות"
   },
   {
+   "id": "m039",
+   "title": "עיונים בספר בראשית / שמות / ויקרא",
+   "author": "נחמה ליבוביץ",
+   "kind": "set",
+   "volumes": 3,
+   "category": "פרשנות",
+   "desc": "שלושה כרכים",
+   "photos": [
+    {
+     "src": "shelves/v/m055.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m135.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m024",
+   "title": "שאלות לעיון בנביאים ראשונים",
+   "author": "הרב יששכר יעקבסון",
+   "kind": "single",
+   "volumes": null,
+   "category": "תנ\"ך",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m031.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
    "id": "m100",
    "title": "חג מציון – לקט מאמרים על מועדי ישראל",
    "author": "",
@@ -1740,22 +1420,495 @@ window.CATALOG = {
   },
   {
    "id": "m105",
-   "title": "סדרת \"מקרא ש מלך\" וספרים נוספים בכריכה בהירה",
-   "author": "",
+   "title": "ספרי הרב אליהו כי טוב (ספר התודעה, איש וביתו, סדר ליל פסח)",
+   "author": "הרב אליהו כי טוב",
    "kind": "set",
-   "volumes": 6,
-   "category": "אחר",
-   "desc": "שמות לא ברורים בתמונה",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "סדרה בכריכות בהירות – ראו תמונת המדף",
+   "photos": [
+    {
+     "src": "shelves/v/m139.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m126",
+   "title": "ספרי הרב יגאל אריאל (מקדש מלך, עוז מלך, עוז וענווה)",
+   "author": "הרב יגאל אריאל",
+   "kind": "set",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "סדרה – ראו תמונת המדף",
    "photos": [
     {
      "src": "shelves/v/m138.jpg",
      "w": 975,
      "h": 1300
-    },
+    }
+   ]
+  },
+  {
+   "id": "m121",
+   "title": "חמשה חומשי תורה – פירוש הרש״ר הירש",
+   "author": "הרב שמשון רפאל הירש",
+   "kind": "set",
+   "volumes": 5,
+   "category": "פרשנות",
+   "desc": "חמישה כרכים בכריכה שחורה – ראו תמונת המדף"
+  },
+  {
+   "id": "m140",
+   "title": "טללי שבת",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "הלכה",
+   "desc": ""
+  },
+  {
+   "id": "m001",
+   "title": "אוצר פירושים על התורה",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "פרשנות",
+   "desc": "חלק ראשון – בראשית, הוצאת דברי חכמים, ירושלים תשי״ח",
+   "photos": [
     {
-     "src": "shelves/v/m139.jpg",
+     "src": "shelves/v/m001.jpg",
      "w": 975,
      "h": 1300
+    },
+    {
+     "src": "shelves/v/m002.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m002",
+   "title": "אוצר פירושים על התורה – מזרחי",
+   "author": "",
+   "kind": "set",
+   "volumes": 2,
+   "category": "פרשנות",
+   "desc": "שני כרכים: בראשית–שמות, ויקרא–דברים",
+   "photos": [
+    {
+     "src": "shelves/v/m003.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m004",
+   "title": "פרקי אהבה בין איש לאשתו",
+   "author": "שלמה אבנר",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m005.jpg",
+     "w": 1300,
+     "h": 975
+    }
+   ]
+  },
+  {
+   "id": "m005",
+   "title": "האדם והבריאה – פרקי מחשבת",
+   "author": "הרב מאיר בליינסקי",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m006.jpg",
+     "w": 1300,
+     "h": 975
+    }
+   ]
+  },
+  {
+   "id": "m006",
+   "title": "בהר ה' יראה – מאמרים ודרשות לראש השנה",
+   "author": "אהרן פרידמן",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m007.jpg",
+     "w": 1300,
+     "h": 975
+    }
+   ]
+  },
+  {
+   "id": "m007",
+   "title": "צפונות בתורה",
+   "author": "הרב שמואל יניב",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m008.jpg",
+     "w": 1300,
+     "h": 975
+    }
+   ]
+  },
+  {
+   "id": "m011",
+   "title": "בעל שם טוב על נ״ך ואגדות הש״ס",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "חסידות / מוסר",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m013.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m012",
+   "title": "ספר המאמרים התש״ב",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "חסידות / מוסר",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m014.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m013",
+   "title": "אוצר דינים ומנהגים",
+   "author": "י.ד. אייזנשטיין",
+   "kind": "single",
+   "volumes": null,
+   "category": "הלכה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m015.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m016.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m014",
+   "title": "ספורי חסידים",
+   "author": "הרב שלמה יוסף זוין",
+   "kind": "single",
+   "volumes": null,
+   "category": "חסידות / מוסר",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m017.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m018.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m015",
+   "title": "מאוצרנו הישן",
+   "author": "ב. יאושזון",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m019.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m036.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m016",
+   "title": "אישים ושיטות",
+   "author": "הרב שלמה יוסף זוין",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m020.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m021.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m017",
+   "title": "ילקוט ספורים – אוצר כל אגדות ישראל (חלק ראשון: בראשית)",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "מדרש",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m022.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m023.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m018",
+   "title": "כל סיפורי בעל שם טוב",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "חסידות / מוסר",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m165.jpg",
+     "w": 731,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m023",
+   "title": "אני מאמין",
+   "author": "",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "מוסד הרב קוק",
+   "photos": [
+    {
+     "src": "shelves/v/m028.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m029.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m030.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m025",
+   "title": "סנה בוער בקוצק – נתיב חייו של רבי מנדל",
+   "author": "מאיר אורין",
+   "kind": "single",
+   "volumes": null,
+   "category": "חסידות / מוסר",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m032.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m033.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m026",
+   "title": "דורנו מול שאלות הנצח וכתבים אחרים",
+   "author": "ד״ר אהרן ברט",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m034.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m027",
+   "title": "ליום חגגו",
+   "author": "הרב בן ציון פירר",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m035.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m028",
+   "title": "חזון המקרא – סוגיות בתנ״ך על פי עיונים בהפטרות השנה",
+   "author": "הרב יששכר יעקבסון",
+   "kind": "single",
+   "volumes": null,
+   "category": "תנ\"ך",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m037.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m029",
+   "title": "נתיב בינה – פירושים ועיונים בסידור",
+   "author": "הרב יששכר יעקבסון",
+   "kind": "set",
+   "volumes": 2,
+   "category": "תפילה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m038.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m039.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m030",
+   "title": "ספר התודעה (א–ב)",
+   "author": "הרב אליהו כי טוב",
+   "kind": "single",
+   "volumes": null,
+   "category": "מחשבה",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m040.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m031",
+   "title": "סדר הקורות בחומש",
+   "author": "אליעזר שולמן",
+   "kind": "single",
+   "volumes": null,
+   "category": "תנ\"ך",
+   "desc": "",
+   "photos": [
+    {
+     "src": "shelves/v/m042.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m043.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m037",
+   "title": "מקראות גדולות – כתובים",
+   "author": "",
+   "kind": "set",
+   "volumes": 3,
+   "category": "תנ\"ך",
+   "desc": "שלושה כרכים",
+   "photos": [
+    {
+     "src": "shelves/v/m052.jpg",
+     "w": 975,
+     "h": 1300
+    }
+   ]
+  },
+  {
+   "id": "m038",
+   "title": "חק לישראל",
+   "author": "",
+   "kind": "set",
+   "volumes": 5,
+   "category": "תנ\"ך",
+   "desc": "חמישה כרכים",
+   "photos": [
+    {
+     "src": "shelves/v/m053.jpg",
+     "w": 975,
+     "h": 1300
+    },
+    {
+     "src": "shelves/v/m054.jpg",
+     "w": 1300,
+     "h": 975
     }
    ]
   },
@@ -1926,7 +2079,7 @@ window.CATALOG = {
   },
   {
    "id": "m116",
-   "title": "המצוות כשמלים",
+   "title": "המצוות כסמלים",
    "author": "הרב שמשון רפאל הירש",
    "kind": "single",
    "volumes": null,
@@ -2008,15 +2161,6 @@ window.CATALOG = {
      "h": 1300
     }
    ]
-  },
-  {
-   "id": "m121",
-   "title": "חמשה חומשי תורה (כריכה שחורה)",
-   "author": "",
-   "kind": "set",
-   "volumes": 5,
-   "category": "תנ\"ך",
-   "desc": "חמישה כרכים – ראו תמונת המדף"
   },
   {
    "id": "n017",
@@ -2134,24 +2278,7 @@ window.CATALOG = {
    "name": "מדף 1",
    "image": "shelves/v/s004.jpg",
    "items": [
-    "m001",
-    "m002",
-    "m003",
-    "m004",
-    "m005",
-    "m006",
-    "m007",
-    "m008",
-    "m009",
-    "m010",
-    "m011",
-    "m012",
-    "m013",
-    "m014",
-    "m015",
-    "m016",
-    "m017",
-    "m018"
+    "m003"
    ],
    "w": 1800,
    "h": 1350,
@@ -2163,7 +2290,10 @@ window.CATALOG = {
    "name": "מדף 2",
    "image": "shelves/v/s024.jpg",
    "items": [
-    "m019"
+    "m019",
+    "m122",
+    "m123",
+    "m124"
    ],
    "w": 1800,
    "h": 1350,
@@ -2176,16 +2306,9 @@ window.CATALOG = {
    "image": "shelves/v/s026.jpg",
    "items": [
     "m020",
-    "m021",
     "m022",
-    "m023",
-    "m024",
-    "m025",
-    "m026",
-    "m027",
-    "m028",
-    "m029",
-    "m030"
+    "m125",
+    "m021"
    ],
    "w": 1800,
    "h": 1350,
@@ -2203,8 +2326,19 @@ window.CATALOG = {
    "name": "מדף 4",
    "image": "shelves/v/s041.jpg",
    "items": [
-    "m031",
-    "m032"
+    "m127",
+    "m128",
+    "m129",
+    "m130",
+    "m131",
+    "m132",
+    "m133",
+    "m134",
+    "m135",
+    "m136",
+    "m137",
+    "m138",
+    "m139"
    ],
    "w": 1800,
    "h": 1350,
@@ -2217,12 +2351,17 @@ window.CATALOG = {
    "image": "shelves/v/s044.jpg",
    "items": [
     "m033",
-    "m034",
-    "m035"
+    "m034"
    ],
    "w": 1800,
    "h": 1350,
-   "extra": []
+   "extra": [
+    {
+     "src": "shelves/v/s045.jpg",
+     "w": 1800,
+     "h": 1350
+    }
+   ]
   },
   {
    "id": "N6",
@@ -2230,9 +2369,10 @@ window.CATALOG = {
    "name": "מדף 6",
    "image": "shelves/v/s050.jpg",
    "items": [
-    "m036",
-    "m037",
-    "m038"
+    "m035",
+    "m010",
+    "m009",
+    "m008"
    ],
    "w": 1800,
    "h": 1350,
@@ -2242,9 +2382,62 @@ window.CATALOG = {
    "id": "N7",
    "group": "המדפים",
    "name": "מדף 7",
+   "image": "shelves/v/s077.jpg",
+   "items": [
+    "m056"
+   ],
+   "w": 1800,
+   "h": 1350,
+   "extra": []
+  },
+  {
+   "id": "N8",
+   "group": "המדפים",
+   "name": "מדף 8",
+   "image": "shelves/v/s078.jpg",
+   "items": [
+    "m057"
+   ],
+   "w": 1350,
+   "h": 1800,
+   "extra": []
+  },
+  {
+   "id": "N9",
+   "group": "המדפים",
+   "name": "מדף 9",
+   "image": "shelves/v/s079.jpg",
+   "items": [
+    "m058"
+   ],
+   "w": 1800,
+   "h": 1350,
+   "extra": []
+  },
+  {
+   "id": "N10",
+   "group": "המדפים",
+   "name": "מדף 10",
+   "image": "shelves/v/s080.jpg",
+   "items": [
+    "m059"
+   ],
+   "w": 1800,
+   "h": 1350,
+   "extra": [
+    {
+     "src": "shelves/v/s081.jpg",
+     "w": 1350,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "id": "N11",
+   "group": "המדפים",
+   "name": "מדף 11",
    "image": "shelves/v/s141.jpg",
    "items": [
-    "m039",
     "m040",
     "m041",
     "m042",
@@ -2264,59 +2457,11 @@ window.CATALOG = {
    ],
    "w": 1800,
    "h": 1350,
-   "extra": []
-  },
-  {
-   "id": "N8",
-   "group": "המדפים",
-   "name": "מדף 8",
-   "image": "shelves/v/s077.jpg",
-   "items": [
-    "m056"
-   ],
-   "w": 1800,
-   "h": 1350,
-   "extra": []
-  },
-  {
-   "id": "N9",
-   "group": "המדפים",
-   "name": "מדף 9",
-   "image": "shelves/v/s078.jpg",
-   "items": [
-    "m057"
-   ],
-   "w": 1350,
-   "h": 1800,
-   "extra": []
-  },
-  {
-   "id": "N10",
-   "group": "המדפים",
-   "name": "מדף 10",
-   "image": "shelves/v/s079.jpg",
-   "items": [
-    "m058"
-   ],
-   "w": 1800,
-   "h": 1350,
-   "extra": []
-  },
-  {
-   "id": "N11",
-   "group": "המדפים",
-   "name": "מדף 11",
-   "image": "shelves/v/s080.jpg",
-   "items": [
-    "m059"
-   ],
-   "w": 1800,
-   "h": 1350,
    "extra": [
     {
-     "src": "shelves/v/s081.jpg",
-     "w": 1350,
-     "h": 1800
+     "src": "shelves/v/s163.jpg",
+     "w": 1800,
+     "h": 1350
     }
    ]
   },
@@ -2333,14 +2478,7 @@ window.CATALOG = {
     "m064",
     "m065",
     "m066",
-    "m067",
-    "m068",
-    "m069",
-    "m070",
-    "m071",
-    "m072",
-    "m073",
-    "m074"
+    "m067"
    ],
    "w": 1800,
    "h": 1350,
@@ -2352,11 +2490,20 @@ window.CATALOG = {
    "name": "מדף 13",
    "image": "shelves/v/s143.jpg",
    "items": [
+    "m068",
+    "m069",
+    "m070",
+    "m071",
+    "m072",
+    "m073",
+    "m074",
     "m075",
     "m076",
-    "m077",
     "m078",
-    "m079"
+    "m079",
+    "m080",
+    "m081",
+    "m082"
    ],
    "w": 1800,
    "h": 1350,
@@ -2368,9 +2515,6 @@ window.CATALOG = {
    "name": "מדף 14",
    "image": "shelves/v/s144.jpg",
    "items": [
-    "m080",
-    "m081",
-    "m082",
     "m083",
     "m084",
     "m085",
@@ -2419,20 +2563,23 @@ window.CATALOG = {
    "id": "N16",
    "group": "המדפים",
    "name": "מדף 16",
-   "image": "shelves/v/s140.jpg",
+   "image": "shelves/v/s145.jpg",
    "items": [
+    "m039",
+    "m024",
     "m100",
     "m101",
     "m102",
     "m103",
     "m104",
-    "m105"
+    "m105",
+    "m126"
    ],
    "w": 1800,
    "h": 1350,
    "extra": [
     {
-     "src": "shelves/v/s145.jpg",
+     "src": "shelves/v/s140.jpg",
      "w": 1800,
      "h": 1350
     }
@@ -2442,8 +2589,45 @@ window.CATALOG = {
    "id": "N17",
    "group": "המדפים",
    "name": "מדף 17",
-   "image": "shelves/v/s163.jpg",
+   "image": "shelves/v/s164.jpg",
    "items": [
+    "m121",
+    "m140"
+   ],
+   "w": 1800,
+   "h": 1013,
+   "extra": []
+  },
+  {
+   "id": "S1",
+   "group": "ספרים שצולמו בנפרד",
+   "name": "ספרים שצולמו בנפרד (לא נראים בתמונת מדף)",
+   "image": null,
+   "items": [
+    "m001",
+    "m002",
+    "m004",
+    "m005",
+    "m006",
+    "m007",
+    "m011",
+    "m012",
+    "m013",
+    "m014",
+    "m015",
+    "m016",
+    "m017",
+    "m018",
+    "m023",
+    "m025",
+    "m026",
+    "m027",
+    "m028",
+    "m029",
+    "m030",
+    "m031",
+    "m037",
+    "m038",
     "m106",
     "m107",
     "m108",
@@ -2460,20 +2644,8 @@ window.CATALOG = {
     "m119",
     "m120"
    ],
-   "w": 1800,
-   "h": 1350,
-   "extra": []
-  },
-  {
-   "id": "N18",
-   "group": "המדפים",
-   "name": "מדף 18",
-   "image": "shelves/v/s164.jpg",
-   "items": [
-    "m121"
-   ],
-   "w": 1800,
-   "h": 1013,
+   "w": 0,
+   "h": 0,
    "extra": []
   },
   {
@@ -2502,6 +2674,7 @@ window.CATALOG = {
  ],
  "groups": [
   "המדפים",
+  "ספרים שצולמו בנפרד",
   "שמורים"
  ],
  "archived": [
