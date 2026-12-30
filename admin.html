@@ -64,6 +64,7 @@
       <div class="card"><b id="c-collected">0</b>פריטים נמסרו</div>
       <div class="card"><b id="c-archive">0</b>אנשים בארכיון</div>
       <div class="card"><b id="c-free">0</b>פריטים פנויים</div>
+      <div class="card"><b id="c-visits">0</b>נרשמו להגעה בלבד</div>
     </div>
 
     <div class="panel no-print">
@@ -80,12 +81,14 @@
       <button class="chip" type="button" id="tab-people" aria-pressed="true">לפי אנשים</button>
       <button class="chip" type="button" id="tab-archive" aria-pressed="false">ארכיון – נמסרו (<span id="tab-archive-n">0</span>)</button>
       <button class="chip" type="button" id="tab-free" aria-pressed="false">ספרים פנויים</button>
+      <button class="chip" type="button" id="tab-visits" aria-pressed="false">נרשמו להגעה</button>
       <input id="a-search" type="search" class="select" placeholder="חיפוש שם / טלפון" style="min-width:200px" aria-label="חיפוש">
     </div>
 
     <div id="people"></div>
     <div id="archive" hidden></div>
     <div id="free" hidden></div>
+    <div id="visits" hidden></div>
   </div>
 
   <dialog id="img-dialog" aria-labelledby="img-title">

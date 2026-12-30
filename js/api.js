@@ -107,6 +107,27 @@ const Api = (() => {
     return { claimed, failed: data.failed || [], canCancel, slot: data.slot || slot, address: data.address || '', contact_email: data.contact_email || '' };
   }
 
+  /* ---------- הרשמה להגעה בלבד (בלי ספרים). הפרטים שהוחזרו נשמרים במכשיר ---------- */
+  const VISIT_KEY = 'ima_books_visit_v1';
+  function getVisit() { return lsGet(VISIT_KEY, null); }
+  async function registerVisit({ name, phone, email, note, website, slot }) {
+    let data;
+    if (!live) {
+      const s = demoLoad();
+      s.visits = (s.visits || []).concat({ id: uuid(), name, phone, email: email || '', note: note || '', slot, created_at: new Date().toISOString() });
+      demoSave(s);
+      data = { slot, address: '(כתובת האיסוף תוצג כאן באתר החי)', contact_email: '' };
+    } else {
+      data = await http('/functions/v1/submit-request', {
+        method: 'POST',
+        body: { visit: true, name, phone, email: email || '', note: note || '', website: website || '', slot },
+      });
+    }
+    const info = { slot: data.slot || slot, address: data.address || '', contact_email: data.contact_email || '' };
+    if (info.address) lsSet(VISIT_KEY, info);
+    return info;
+  }
+
   // כתובת האיסוף ומייל ליצירת קשר: נחשפים רק למי שמחזיק בסוד של בקשה קיימת
   async function pickupInfo() {
     const tokens = Array.from(new Set(getMine().map((m) => m.token)));
@@ -181,6 +202,14 @@ const Api = (() => {
       if (!live) return demoLoad().claims.slice();
       return http('/rest/v1/claims?select=item_id,request_id,name,phone,email,note,pickup_note,pickup_slot,state,created_at&order=created_at.desc', { token: this.token() });
     },
+    async listVisits() {
+      if (!live) return (demoLoad().visits || []).slice().reverse();
+      return http('/rest/v1/visits?select=id,name,phone,email,note,slot,created_at&order=created_at.desc', { token: this.token() });
+    },
+    async removeVisit(id) {
+      if (!live) { const s = demoLoad(); s.visits = (s.visits || []).filter((v) => v.id !== id); demoSave(s); return; }
+      await http('/rest/v1/visits?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: this.token() });
+    },
     async cancel(itemId) {
       if (!live) { const s = demoLoad(); s.claims = s.claims.filter((c) => c.item_id !== itemId); demoSave(s); return; }
       await http('/rest/v1/claims?item_id=eq.' + encodeURIComponent(itemId), { method: 'DELETE', token: this.token() });
@@ -203,5 +232,5 @@ const Api = (() => {
     demoReset() { try { localStorage.removeItem(DEMO_KEY); localStorage.removeItem(MINE_KEY); } catch (e) { /* ignore */ } },
   };
 
-  return { live, getStates, getSettings, submitRequest, pickupInfo, cancelMine, getMine, removeMine, myClaims, restoreFromTokens, personalLink, admin, digits, normPhone };
+  return { live, getVisit, registerVisit, getStates, getSettings, submitRequest, pickupInfo, cancelMine, getMine, removeMine, myClaims, restoreFromTokens, personalLink, admin, digits, normPhone };
 })();

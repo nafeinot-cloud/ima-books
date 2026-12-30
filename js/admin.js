@@ -6,7 +6,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const itemById = Object.fromEntries(CAT.items.concat(CAT.archived || []).map((i) => [i.id, i]));
   const shelfOf = {}; CAT.shelves.forEach((s) => s.items.forEach((id) => { shelfOf[id] = s; }));
-  const STATE = { claims: [], tab: 'people', q: '' };
+  const STATE = { claims: [], visits: [], tab: 'people', q: '' };
   const STATE_TEXT = { reserved: 'ממתין לתיאום', arranged: 'איסוף נקבע', collected: 'נמסר' };
   const slotLabel = (id) => (((window.SITE_CONFIG || {}).SLOT_LABELS || {})[id]) || ((((window.SITE_CONFIG || {}).PICKUP_SLOTS || []).find((s) => s.id === id)) || {}).label || 'לא נבחר';
   let tt;
@@ -37,7 +37,8 @@
     $('#c-archive').textContent = arch; $('#tab-archive-n').textContent = arch;
     $('#people').hidden = STATE.tab !== 'people'; $('#archive').hidden = STATE.tab !== 'archive'; $('#free').hidden = STATE.tab !== 'free';
     $('#tab-people').setAttribute('aria-pressed', STATE.tab === 'people'); $('#tab-archive').setAttribute('aria-pressed', STATE.tab === 'archive'); $('#tab-free').setAttribute('aria-pressed', STATE.tab === 'free');
-    renderPeople(); renderFree();
+    $('#visits').hidden = STATE.tab !== 'visits'; $('#tab-visits').setAttribute('aria-pressed', STATE.tab === 'visits');
+    renderPeople(); renderFree(); renderVisits();
   }
 
   function personHtml(p, archived) {
@@ -79,8 +80,13 @@
     $('#free').innerHTML = `<div class="panel"><h2 style="font-size:1.1rem">${free.length} פריטים פנויים</h2><ul class="free-list">${free.map((i) => `<li>${esc(i.title)}${i.volumes ? ` (${i.volumes} כרכים)` : ''}</li>`).join('')}</ul></div>`;
   }
 
+  function renderVisits() {
+    $('#c-visits').textContent = STATE.visits.length;
+    $('#visits').innerHTML = STATE.visits.length ? '<div class="panel">' + STATE.visits.map((v) => `<div class="pitem"><span><b>${esc(v.name)}</b> · <a href="tel:${esc(Api.digits(v.phone))}" dir="ltr">${esc(v.phone)}</a> <span class="hint">${esc(slotLabel(v.slot))} · נרשם ${esc(fmt(v.created_at))}</span></span><span class="btns"><button class="btn small danger" data-act="visit-remove" data-id="${esc(v.id)}">מחיקה</button></span></div>`).join('') + '</div>' : '<p class="empty">עדיין אין נרשמים להגעה.</p>';
+  }
+
   async function load() {
-    try { STATE.claims = await A.listClaims(); render(); }
+    try { STATE.claims = await A.listClaims(); STATE.visits = await A.listVisits(); render(); }
     catch (e) { if (e.status === 401 || e.status === 403) { showLogin(); } else toast('הטעינה נכשלה: ' + e.message); }
   }
 
@@ -102,6 +108,10 @@
     const act = btn.dataset.act; btn.disabled = true;
     try {
       if (act === 'collected' || act === 'reserved') await A.setState(btn.dataset.id, act);
+      else if (act === 'visit-remove') {
+        if (!confirm('למחוק את ההרשמה?')) { btn.disabled = false; return; }
+        await A.removeVisit(btn.dataset.id);
+      }
       else if (act === 'release') {
         const i = itemById[btn.dataset.id];
         if (!confirm('לשחרר את "' + (i ? i.title : btn.dataset.id) + '"? הוא יחזור להיות פנוי לכולם.')) { btn.disabled = false; return; }
@@ -141,6 +151,7 @@
     if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
     const b = e.target.closest('[data-act]'); if (b) act(b);
   });
+  $('#tab-visits').onclick = () => { STATE.tab = 'visits'; render(); };
   $('#refresh').onclick = load; $('#export').onclick = csv;
   $('#tab-people').onclick = () => { STATE.tab = 'people'; render(); }; $('#tab-archive').onclick = () => { STATE.tab = 'archive'; render(); }; $('#tab-free').onclick = () => { STATE.tab = 'free'; render(); };
   $('#a-search').oninput = (e) => { STATE.q = e.target.value; renderPeople(); };

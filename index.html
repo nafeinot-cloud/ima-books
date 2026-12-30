@@ -25,7 +25,7 @@
       <div class="hero-photo"><img src="assets/rivka-portrait.jpg" alt="רבקה עינות ז״ל" width="132" height="132"></div>
       <p class="eyebrow">לעילוי נשמת אמנו וסבתנו <b>רבקה בת אברהם ז״ל</b><br>ולעילוי נשמת אבינו וסבנו <b>ישראל בן משה יוסף ז״ל</b></p>
       <h1>ספרי הקודש של אמא ז״ל מחכים לבית חדש</h1>
-      <p class="lead">אלה ספרי הקודש שנשארו בבית: תנ״ך, תלמוד, הלכה, הגות ומחשבה, חסידות וסיפורי חסידים. הם נמסרים ללא תשלום. בחרו ספר או סט שלם והוסיפו לסל, שלחו בקשה, ובחרו את מועד האיסוף מהבית. ובמועד האיסוף הבית פתוח לכולם: אפשר לבוא וליטול ספרים פנויים גם בלי לשמור באתר. כל ספר שממשיכים ללמוד בו הוא לעילוי נשמתם.</p>
+      <p class="lead">אלה ספרי הקודש שנשארו בבית: תנ״ך, תלמוד, הלכה, הגות ומחשבה, חסידות וסיפורי חסידים. הם נמסרים ללא תשלום. בחרו ספר או סט שלם והוסיפו לסל, שלחו בקשה, ובחרו את מועד האיסוף מהבית. ובמועד האיסוף הבית פתוח לכולם: אפשר לבוא וליטול ספרים פנויים גם בלי להזמין מראש (נרשמים להגעה ומקבלים את הכתובת). כל ספר שממשיכים ללמוד בו הוא לעילוי נשמתם.</p>
       <ol class="how">
         <li><b>1</b>עיינו לפי מדפים</li>
         <li><b>2</b>הוסיפו לסל</li>
@@ -41,9 +41,11 @@
 
   <section class="pickup-card" aria-labelledby="pickup-title">
     <h2 id="pickup-title">איסוף הספרים</h2>
-    <p>הספרים נמצאים בבית המשפחה בירושלים, בגבעת שאול. כתובת האיסוף המדויקת תישלח אליכם עם שליחת הבקשה.</p>
+    <p>הספרים נמצאים בבית המשפחה בירושלים, בגבעת שאול. כתובת האיסוף המדויקת מוצגת אחרי הרשמה להגעה או שליחת בקשה לספרים.</p>
     <p><b>מועד האיסוף (אחרון):</b> <span id="pickup-dates"></span></p>
     <p><b>בית פתוח:</b> במועד הזה, בין השעות 19:00 ל-21:00, הבית פתוח לכולם. גם מי שלא שמר ספרים באתר יכול להגיע וליטול בחינם ספרים שעדיין פנויים. ספרים שמסומנים כשמורים מחכים למי ששמר אותם.</p>
+    <p><button class="btn primary" type="button" id="visit-btn">רק רוצים להגיע? הרשמה וקבלת הכתובת</button></p>
+    <div class="addr-box" id="visit-info" role="status" hidden></div>
     <p><b>מי ששומר ספרים באתר מתחייב לבוא לאסוף במועד שבחר.</b> אם הספרים לא ייאספו, הם יחזרו להיות מסומנים כפנויים לאחרים.</p>
   </section>
 
@@ -158,6 +160,34 @@
         </form>
       </div>
       <div id="req-result" class="result" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- הרשמה להגעה בלבד -->
+  <dialog id="visit-dialog" aria-labelledby="visit-title">
+    <div class="dlg">
+      <button class="x" type="button" data-close aria-label="סגירה">×</button>
+      <h2 id="visit-title" tabindex="-1">הרשמה לבית הפתוח</h2>
+      <p class="hint">בלי להזמין ספרים. אחרי ההרשמה תוצג כאן באתר הכתובת המדויקת.</p>
+      <p><b>מועד:</b> <span id="v-slot"></span></p>
+      <form id="visit-form" novalidate>
+        <div class="field">
+          <label for="v-name">שם מלא *</label>
+          <input id="v-name" autocomplete="name" required maxlength="80">
+          <div class="err" id="ve-name" aria-live="polite"></div>
+        </div>
+        <div class="field">
+          <label for="v-phone">טלפון *</label>
+          <input id="v-phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="050-1234567" dir="ltr" class="ltr">
+          <div class="err" id="ve-phone" aria-live="polite"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>אל תמלאו שדה זה<input type="text" id="v-website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="err" id="ve-form" role="alert"></div>
+        <div class="actions">
+          <button class="btn primary" type="submit" id="v-submit">הרשמה וקבלת הכתובת</button>
+          <button class="btn" type="button" data-close>ביטול</button>
+        </div>
+      </form>
     </div>
   </dialog>
 

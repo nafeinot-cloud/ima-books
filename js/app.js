@@ -304,6 +304,49 @@
     $('#res-title').focus();
   }
 
+  /* ---------- הרשמה להגעה בלבד ---------- */
+  function renderVisit() {
+    const v = Api.getVisit();
+    const current = !!v && SLOTS.some((s) => s.id === v.slot);
+    $('#visit-btn').hidden = current;
+    const box = $('#visit-info');
+    box.hidden = !current;
+    if (current) box.innerHTML = `<b>נרשמתם להגעה</b><br>מועד: <b>${esc(slotLabel(v.slot))}</b><br>כתובת: ${esc(v.address)}${v.contact_email ? '<br>לשאלות: <a href="mailto:' + esc(v.contact_email) + '" dir="ltr">' + esc(v.contact_email) + '</a>' : ''}`;
+  }
+  function openVisit() {
+    const c = loadContact();
+    $('#v-name').value = c.name || ''; $('#v-phone').value = c.phone || ''; $('#v-website').value = '';
+    $('#v-slot').textContent = SLOTS.map((s) => s.label).join(' או ');
+    ['name', 'phone', 'form'].forEach((k) => { $('#ve-' + k).textContent = ''; });
+    openDialog($('#visit-dialog'));
+    $('#visit-title').focus();
+  }
+  async function submitVisit(ev) {
+    ev.preventDefault();
+    if (sending || !SLOTS.length) return;
+    const name = $('#v-name').value.trim(), phone = $('#v-phone').value.trim(), d = Api.digits(phone);
+    const badName = name.length < 2, badPhone = !PHONE_RE.test(phone) || d.length < 9 || d.length > 15;
+    $('#ve-name').textContent = badName ? 'נא למלא שם מלא' : '';
+    $('#ve-phone').textContent = badPhone ? 'נא למלא מספר טלפון תקין, למשל 050-1234567' : '';
+    if (badName || badPhone) { $(badName ? '#v-name' : '#v-phone').focus(); return; }
+    sending = true;
+    const btn = $('#v-submit'); btn.disabled = true; btn.textContent = 'שולח…';
+    $('#ve-form').textContent = '';
+    try {
+      const info = await Api.registerVisit({ name, phone, website: $('#v-website').value, slot: SLOTS[0].id });
+      if (!info.address) throw new Error('no_address');
+      try { localStorage.setItem(CONTACT_KEY, JSON.stringify(Object.assign(loadContact(), { name, phone }))); } catch (e) { /* ignore */ }
+      renderVisit();
+      closeDialog($('#visit-dialog'));
+      toast('נרשמתם. הכתובת מופיעה בכרטיס איסוף הספרים');
+      $('#visit-info').scrollIntoView({ block: 'center' });
+    } catch (e) {
+      $('#ve-form').textContent = 'לא הצלחנו לרשום אתכם. בדקו את החיבור ונסו שוב.';
+    } finally {
+      sending = false; btn.disabled = false; btn.textContent = 'הרשמה וקבלת הכתובת';
+    }
+  }
+
   /* ---------- הבקשות שלי ---------- */
   const myList = () => Api.getMine().filter((m) => isMine(m.itemId));
   function updateMine() {
@@ -476,6 +519,8 @@
     $('#sel-clear').addEventListener('click', () => { Array.from(S.selected).forEach((id) => toggleSelect(id, false)); });
     $('#sel-send').addEventListener('click', openRequest);
     $('#req-form').addEventListener('submit', submitRequest);
+    $('#visit-btn').addEventListener('click', openVisit);
+    $('#visit-form').addEventListener('submit', submitVisit);
     $('#mine-btn').addEventListener('click', openMine);
     $('#forget-contact').addEventListener('click', () => { try { localStorage.removeItem(CONTACT_KEY); } catch (e) { /* ignore */ } ['f-name', 'f-phone', 'f-email'].forEach((id) => { $('#' + id).value = ''; }); toast('הפרטים השמורים נמחקו'); });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStates(); });
@@ -492,7 +537,7 @@
     buildSlots(); buildShelves(); buildList(); buildSelects(); initLightbox(); bind();
     ssGet('sel', []).forEach((id) => { if (itemById[id]) S.selected.add(id); });
     $('#demo-banner').hidden = Api.live;
-    applyStates(); measureToolbar();
+    renderVisit(); applyStates(); measureToolbar();
     refreshStates();
     const r = new URLSearchParams(location.search).get('r');
     if (r) {
